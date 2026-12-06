@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BuilderLab — Prompt in. Hardware out.</title>
+  <meta name="description" content="Describe your idea in plain words. Get back a parts list, a 3D layout and build files. No 3D printer? We print and post the parts." />
+  <link rel="icon" href="assets/img/brand-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <!-- Cursor effect: grid-snapped building blocks. See assets/js/block-trail.js -->
+  <canvas id="block-trail" aria-hidden="true"></canvas>
+
+  <!-- ============ 01 HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="BuilderLab home">
+        <span class="brand-tile"><img src="assets/img/brand-mark.png" alt="" width="20" height="20" /></span>
+        <span class="brand-name">BuilderLab</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#stories">Stories</a>
+        <a href="#faq">FAQ</a>
+        <a href="#pricing" data-todo="Pricing page not designed yet">Pricing</a>
+      </nav>
+      <div class="header-actions">
+        <a class="link-quiet" href="#signin">Sign in</a>
+        <a class="btn btn-primary btn-sm" href="#start" data-focus-prompt>Start building</a>
+      </div>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ 02 HERO ============ -->
+    <section class="hero" id="start">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">
+            <span class="line"><span>Prompt in.</span></span>
+            <span class="line"><span>Hardware out.</span></span>
+          </h1>
+          <p class="lead">Describe your idea in plain words. Get back a parts list, a 3D layout and build files.</p>
+
+          <form class="composer" data-composer>
+            <label class="sr-only" for="prompt-hero">What do you want to build?</label>
+            <textarea id="prompt-hero" rows="2" placeholder="What do you want to build?" data-typewriter></textarea>
+            <div class="composer-bar">
+              <button type="button" class="chip-btn">
+                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                Attach a reference
+              </button>
+              <button type="submit" class="send-btn" aria-label="Start building">
+                <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 14V4M4.5 8.5 9 4l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <p class="composer-note" role="status" aria-live="polite"></p>
+          </form>
+
+          <ul class="reassure">
+            <li>Free to start, no card needed</li>
+            <li>No 3D printer? We print and post the parts</li>
+          </ul>
+
+          <div class="try">
+            <span class="try-label">Or try one of these</span>
+            <button class="pill" data-idea="A desk timer with a knob and a small display">Desk timer with a knob</button>
+            <button class="pill" data-idea="A plant moisture monitor that lights up when my plant needs water">Plant moisture monitor</button>
+            <button class="pill" data-idea="A custom case for a compact 65% keyboard">Custom keyboard case</button>
+            <button class="pill" data-idea="A phone stand with a built-in wireless charger">Phone stand with charger</button>
+          </div>
+
+          <ul class="caps mono">
+            <li>Electronics</li><li>Printed case</li><li>Parts list</li><li>Build guide</li><li>Delivered to you</li>
+          </ul>
+        </div>
+
+        <figure class="fig fig-hero" data-crosshair>
+          <div class="fig-grid" aria-hidden="true"></div>
+          <!-- Exploded view built from 10 cut-out layers (assets/img/hero/). Fallback image is used without JS. -->
+          <div class="explode" data-explode role="img" aria-label="Exploded view of a focus timer: knob, rotary encoder, printed case top, OLED screen, ESP32-C3 board, buzzer, battery, USB-C charger board, case base and four screws">
+            <span class="explode-axis" aria-hidden="true"></span>
+            <img class="explode-fallback fig-render" src="assets/img/hero-exploded.webp" alt="" width="1100" height="1071" />
+          </div>
+          <div class="seg" role="group" aria-label="View">
+            <button type="button" data-view="assembled">Assembled</button>
+            <button type="button" data-view="exploded" class="on">Exploded</button>
+          </div>
+          <span class="fig-mark" aria-hidden="true"></span>
+          <span class="fig-readout mono" aria-hidden="true">X 0.0 · Y 0.0 MM</span>
+          <figcaption class="fig-cap mono"><span data-fig-cap>Fig. 01 — Focus timer, exploded</span><span>86 × 86 × 44 mm</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 02b PROOF STRIP ============ -->
+    <section class="proof">
+      <div class="wrap proof-inner">
+        <p><span class="mono proof-k">Winner</span> S$100k NTU Chua Thian Poh Pinnacle Prize</p>
+        <p><span class="mono proof-k">As featured in</span> Lianhe Zaobao · Money FM 89.3</p>
+      </div>
+    </section>
+
+    <!-- ============ WHY WE BUILT THIS (scroll-stacking cards) ============ -->
+    <section class="why" data-why>
+      <div class="why-track">
+        <div class="wrap why-grid">
+          <div class="why-left">
+            <h2 class="h2">Hardware shouldn’t take a team of engineers</h2>
+            <p class="sub">Three things stop most people from making the thing they imagine.</p>
+            <div class="why-progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="why-stack">
+            <article class="pcard" data-card="0">
+              <h3>The learning curve is steep</h3>
+              <p>You need CAD, electronics and sourcing skills before you can even start.</p>
+            </article>
+            <article class="pcard" data-card="1">
+              <h3>Tools are made for engineers</h3>
+              <p>Most hardware software assumes you already know what you’re doing.</p>
+            </article>
+            <article class="pcard" data-card="2">
+              <h3>Hiring help is slow and costly</h3>
+              <p>Paying a specialist to prototype one idea can take weeks and a big budget.</p>
+            </article>
+            <article class="pcard pcard-fix" data-card="3">
+              <p class="mono fix-k">The fix</p>
+              <h3>BuilderLab gives you the <em>parts list</em> and <em>files</em> without the engineering degree.</h3>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 HOW IT WORKS ============ -->
+    <section class="how" id="how">
+      <div class="wrap">
+        <header class="sec-head center reveal">
+          <h2 class="h2">Three steps from idea to the real thing</h2>
+          <p class="sub">No engineering degree needed. You stay in control at every step.</p>
+        </header>
+
+        <!-- Step 1 -->
+        <div class="step">
+          <div class="step-text reveal">
+            <span class="step-num mono">01</span>
+            <h3 class="h3">Describe it</h3>
+            <p>Type your idea the way you’d explain it to a friend. No technical words needed.</p>
+            <p class="mono see">What you’ll see</p>
+            <ul class="ticks">
+              <li>One box that asks “What do you want to build?”</li>
+              <li>Add a photo or sketch if you have one</li>
+              <li>Pick the quality and see the credit cost before you start</li>
+            </ul>
+          </div>
+          <div class="window light" data-step1>
+            <div class="window-bar"><i></i><i></i><i></i><span class="url mono">app.builderlab.sg/new</span></div>
+            <div class="w1">
+              <h4 class="w1-title">What do you want to build?</h4>
+              <p class="w1-hint">Describe it in plain words. You’ll check and approve a spec before anything is built.</p>
+              <div class="w1-composer">
+                <p class="w1-typed"><span data-step1-text></span><span class="caret"></span></p>
+                <div class="w1-bar">
+                  <span class="w1-chip">+ Add a photo or sketch</span>
+                  <span class="w1-right"><span class="w1-q">Best quality · 3 credits ▾</span><span class="w1-send">↑</span></span>
+                </div>
+              </div>
+              <div class="w1-ideas">
+                <span>Plant moisture monitor</span><span>Custom keyboard case</span><span>Phone stand with charger</span><span>Toy that reacts when a cat comes close</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step step-flip">
+          <div class="window light" data-step2>
+            <div class="window-bar"><i></i><i></i><i></i><span class="url mono">app.builderlab.sg/focus-timer/spec</span></div>
+            <div class="w2" data-spec>
+              <div class="w2-sheet">
+                <div class="w2-head">
+                  <span class="w2-status"><i></i>Needs your approval</span>
+                  <h4>Review your spec sheet</h4>
+                  <p>Nothing is built until you approve.</p>
+                </div>
+                <div class="spec open" data-ok>
+                  <button class="spec-h" aria-expanded="true"><b>What it does</b><small>3 fields</small><span class="tag ok">✓ Checked</span><span class="chev"></span></button>
+                  <div class="spec-b"><div class="spec-in">
+                    <div class="spec-row"><span>Purpose</span><span>A desk timer you set with a knob</span><a>Edit</a></div>
+                    <div class="spec-row"><span>Main function</span><span>Counts down and shows the time</span><a>Edit</a></div>
+                    <div class="spec-row"><span>Quantity</span><span>1 unit <span class="tag soft">Assumed</span></span><a>Edit</a></div>
+                  </div></div>
+                </div>
+                <div class="spec warn" data-check>
+                  <button class="spec-h" aria-expanded="false"><b>Size and shape</b><small>4 fields</small><span class="tag warn">! Please check</span><span class="chev"></span></button>
+                  <div class="spec-b"><div class="spec-in">
+                    <div class="spec-row"><span>Footprint</span><span>86 × 86 mm</span><a>Edit</a></div>
+                    <div class="spec-row"><span>Height</span><span>44 mm <span class="tag soft">Assumed</span></span><a>Edit</a></div>
+                    <div class="spec-row"><span>Shape</span><span>Rounded square, sits flat on a desk</span><a>Edit</a></div>
+                    <div class="spec-confirm"><span>Does this size look right?</span><button class="btn btn-primary btn-xs" data-confirm>Looks right</button></div>
+                  </div></div>
+                </div>
+                <div class="spec" data-ok>
+                  <button class="spec-h" aria-expanded="false"><b>Power and electronics</b><small>3 fields</small><span class="tag ok">✓ Checked</span><span class="chev"></span></button>
+                  <div class="spec-b"><div class="spec-in">
+                    <div class="spec-row"><span>Battery</span><span>1000 mAh, about 2 weeks</span><a>Edit</a></div>
+                    <div class="spec-row"><span>Charging</span><span>USB-C</span><a>Edit</a></div>
+                    <div class="spec-row"><span>Board</span><span>ESP32-C3 mini</span><a>Edit</a></div>
+                  </div></div>
+                </div>
+                <div class="spec" data-ok>
+                  <button class="spec-h" aria-expanded="false"><b>Materials and finish</b><small>3 fields</small><span class="tag ok">✓ Checked</span><span class="chev"></span></button>
+                  <div class="spec-b"><div class="spec-in">
+                    <div class="spec-row"><span>Case</span><span>PLA, printed and posted to you</span><a>Edit</a></div>
+                    <div class="spec-row"><span>Colour</span><span>Light grey</span><a>Edit</a></div>
+                    <div class="spec-row"><span>Finish</span><span>Matte</span><a>Edit</a></div>
+                  </div></div>
+                </div>
+                <div class="spec" data-ok>
+                  <button class="spec-h" aria-expanded="false"><b>Limits and safety</b><small>2 fields</small><span class="tag ok">✓ Checked</span><span class="chev"></span></button>
+                  <div class="spec-b"><div class="spec-in">
+                    <div class="spec-row"><span>Power</span><span>Battery only, no mains</span><a>Edit</a></div>
+                    <div class="spec-row"><span>Use</span><span>Indoors, on a desk</span><a>Edit</a></div>
+                  </div></div>
+                </div>
+              </div>
+              <aside class="w2-side">
+                <div class="w2-thumb" data-thumb>
+                  <img src="assets/img/parts-xray.webp" alt="" loading="lazy" />
+                  <div class="w2-build" aria-hidden="true"><span class="w2-build-label" data-build-label>Choosing parts</span><div class="bar"><i data-build-bar></i></div></div>
+                </div>
+                <p class="w2-k">What happens next</p>
+                <ol>
+                  <li>We choose parts and place them in 3D</li>
+                  <li>We design any custom parts and check everything fits</li>
+                  <li>You get a parts list, 3D layout and files</li>
+                </ol>
+                <p class="w2-note" data-approve-note>Check “Size and shape” to continue.</p>
+                <button class="btn btn-primary btn-block" data-approve disabled>Approve and build · 3 credits</button>
+                <button class="btn btn-outline btn-block">Ask for changes in chat</button>
+              </aside>
+            </div>
+          </div>
+          <div class="step-text reveal">
+            <span class="step-num mono">02</span>
+            <h3 class="h3">We design it</h3>
+            <p>BuilderLab turns your idea into a simple spec sheet, then designs it once you approve.</p>
+            <p class="mono see">What you’ll see</p>
+            <ul class="ticks">
+              <li>A spec sheet: what it does, size, power and materials</li>
+              <li>Anything we guessed is marked “Please check”</li>
+              <li>Nothing is built until you press Approve, and you see the cost first</li>
+              <li>Then watch it come together in about 3 minutes</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step">
+          <div class="step-text reveal">
+            <span class="step-num mono">03</span>
+            <h3 class="h3">You build it</h3>
+            <p>Everything you need to make it, in one place. No 3D printer? We print the parts and post them to you.</p>
+            <p class="mono see">What you’ll see</p>
+            <ul class="ticks">
+              <li>A 3D view you can explode, rotate and click</li>
+              <li>A parts list with prices and where to buy each part</li>
+              <li>A step-by-step build guide with pictures</li>
+              <li>Order the parts, printed case included, delivered to your door</li>
+            </ul>
+          </div>
+          <div class="window light" data-step3>
+            <div class="window-bar"><i></i><i></i><i></i><span class="url mono">app.builderlab.sg/focus-timer/3d</span></div>
+            <div class="w3" data-w3>
+              <div class="w3-top">
+                <span class="w3-ready"><i></i>Ready</span>
+                <span class="w3-tabs" data-tabs role="tablist" aria-label="Build views">
+                  <button role="tab" aria-selected="true" data-tab="layout">3D layout</button>
+                  <button role="tab" aria-selected="false" data-tab="parts">Parts · 10</button>
+                  <button role="tab" aria-selected="false" data-tab="files">Files</button>
+                  <button role="tab" aria-selected="false" data-tab="guide">Build guide</button>
+                  <i class="w3-tab-pill" aria-hidden="true"></i>
+                </span>
+                <span class="w3-order">Order parts</span>
+              </div>
+              <div class="w3-stage">
+                <!-- 3D layout -->
+                <section class="w3-panel on" data-panel="layout" role="tabpanel" aria-label="3D layout" data-dark>
+                  <img src="assets/img/build-exploded-dark.webp" alt="Exploded 3D layout of the focus timer in the BuilderLab viewer" loading="lazy" />
+                  <div class="w3-legend">
+                    <b>In this build</b>
+                    <span><i class="sw p"></i>Printed parts<em>3</em></span>
+                    <span><i class="sw e"></i>Electronics<em>6</em></span>
+                    <span><i class="sw s"></i>Screws<em>4</em></span>
+                    <small>Click a part to see its name and where to get it.</small>
+                  </div>
+                  <div class="w3-tip" data-tip style="left:50%;top:46%">
+                    <b data-tip-name>ESP32-C3 mini board</b>
+                    <small data-tip-meta>Buy · 1 × S$4.90 from LCSC</small>
+                    <button type="button" data-goto-parts>Show in parts list →</button>
+                  </div>
+                  <span class="w3-size">Size <b>86 × 86 × 44 mm</b></span>
+                </section>
+
+                <!-- Parts list -->
+                <section class="w3-panel w3-scroll" data-panel="parts" role="tabpanel" aria-label="Parts list">
+                  <div class="pl-head">
+                    <div><h5>Parts list</h5><p>10 parts. About S$20.70 to buy, plus 3 parts we print for you.</p></div>
+                  </div>
+                  <div class="pl-cards">
+                    <div class="pl-card"><small>To buy</small><b>S$20.70</b><span>7 parts from 3 suppliers</span></div>
+                    <div class="pl-card"><small>We print</small><b>38 g PLA</b><span>3 parts, posted to you</span></div>
+                    <div class="pl-card"><small>You’ll also need</small><b>Soldering iron</b><span>and a small screwdriver</span></div>
+                  </div>
+                  <ul class="pl-table">
+                    <li class="pl-th"><span>Part</span><span>Source</span><span>Qty</span><span>Supplier</span><span>Price</span></li>
+                    <li class="prow" data-row="board"><span class="pname"><b>ESP32-C3 mini board</b><small>Brain of the timer, with Wi-Fi</small></span><span class="ptag buy">Buy</span><span class="pqty">1</span><span class="psup">LCSC</span><span class="pprice">S$4.90</span></li><li class="prow" data-row="oled"><span class="pname"><b>0.96″ OLED display</b><small>128 × 64, shows the time</small></span><span class="ptag buy">Buy</span><span class="pqty">1</span><span class="psup">AliExpress</span><span class="pprice">S$3.80</span></li><li class="prow" data-row="encoder"><span class="pname"><b>Rotary encoder with push button</b><small>The knob you turn and press</small></span><span class="ptag buy">Buy</span><span class="pqty">1</span><span class="psup">LCSC</span><span class="pprice">S$1.60</span></li><li class="prow" data-row="buzzer"><span class="pname"><b>Piezo buzzer</b><small>Beeps when time is up</small></span><span class="ptag buy">Buy</span><span class="pqty">1</span><span class="psup">LCSC</span><span class="pprice">S$0.50</span></li><li class="prow" data-row="battery"><span class="pname"><b>1000 mAh LiPo battery</b><small>About 2 weeks per charge</small></span><span class="ptag buy">Buy</span><span class="pqty">1</span><span class="psup">Digi-Key</span><span class="pprice">S$7.90</span></li><li class="prow" data-row="usb"><span class="pname"><b>USB-C charging board</b><small>Charges the battery safely</small></span><span class="ptag buy">Buy</span><span class="pqty">1</span><span class="psup">AliExpress</span><span class="pprice">S$1.20</span></li><li class="prow" data-row="screws"><span class="pname"><b>M2 × 6 mm screws</b><small>Hold the case together</small></span><span class="ptag buy">Buy</span><span class="pqty">4</span><span class="psup">AliExpress</span><span class="pprice">S$0.80</span></li><li class="prow" data-row="case-top"><span class="pname"><b>Case, top</b><small>PLA · 18 g · 1 h 50 min to print</small></span><span class="ptag print">Print</span><span class="pqty">1</span><span class="psup">Printed by us</span><span class="pprice">—</span></li><li class="prow" data-row="base"><span class="pname"><b>Case, base</b><small>PLA · 16 g · 1 h 30 min to print</small></span><span class="ptag print">Print</span><span class="pqty">1</span><span class="psup">Printed by us</span><span class="pprice">—</span></li><li class="prow" data-row="knob"><span class="pname"><b>Knob</b><small>PLA · 4 g · 20 min to print</small></span><span class="ptag print">Print</span><span class="pqty">1</span><span class="psup">Printed by us</span><span class="pprice">—</span></li>
+                  </ul>
+                  <div class="pl-foot"><span>Total to buy <b>S$20.70</b></span><span class="pl-actions"><button class="btn btn-outline btn-xs">Export CSV</button><button class="btn btn-primary btn-xs" data-order>Order 7 parts · S$20.70</button></span></div>
+                  <p class="pl-note">Prices are today’s estimates and may change at checkout.</p>
+                </section>
+
+                <!-- Files -->
+                <section class="w3-panel w3-scroll" data-panel="files" role="tabpanel" aria-label="Files">
+                  <div class="pl-head"><div><h5>Files</h5><p>Everything you need to print, wire and build it.</p></div></div>
+                  <div class="zip">
+                    <span class="ext zipx">ZIP</span>
+                    <span class="fname"><b>FocusTimer_v1.zip</b><small>All 8 files · 11.7 MB · Version 1, 26 Nov 2026</small></span>
+                    <button class="btn btn-primary btn-xs" data-zip><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v7M4 6.5 7 9.5l3-3M2.5 12h9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Download all</button>
+                    <span class="zip-bar" aria-hidden="true"><i data-zip-bar></i></span>
+                  </div>
+                  <ul class="files"><li class="file"><span class="ext">STL</span><span class="fname"><b>case_top.stl</b><small>Top of the case, ready to 3D print</small></span><span class="fsize">1.2 MB</span><button class="fdl" aria-label="Download case_top.stl"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v7M4 6.5 7 9.5l3-3M2.5 12h9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="file"><span class="ext">STL</span><span class="fname"><b>case_base.stl</b><small>Bottom of the case, ready to 3D print</small></span><span class="fsize">1.0 MB</span><button class="fdl" aria-label="Download case_base.stl"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v7M4 6.5 7 9.5l3-3M2.5 12h9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="file"><span class="ext">STL</span><span class="fname"><b>knob.stl</b><small>Timer knob, ready to 3D print</small></span><span class="fsize">0.2 MB</span><button class="fdl" aria-label="Download knob.stl"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v7M4 6.5 7 9.5l3-3M2.5 12h9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="file"><span class="ext">STEP</span><span class="fname"><b>focus_timer_assembly.step</b><small>Full 3D layout, opens in any CAD tool</small></span><span class="fsize">6.8 MB</span><button class="fdl" aria-label="Download focus_timer_assembly.step"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v7M4 6.5 7 9.5l3-3M2.5 12h9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="file"><span class="ext">PDF</span><span class="fname"><b>wiring_diagram.pdf</b><small>How to connect the electronics</small></span><span class="fsize">0.4 MB</span><button class="fdl" aria-label="Download wiring_diagram.pdf"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v7M4 6.5 7 9.5l3-3M2.5 12h9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="file"><span class="ext">PDF</span><span class="fname"><b>build_guide.pdf</b><small>Step-by-step guide, 12 steps</small></span><span class="fsize">2.1 MB</span><button class="fdl" aria-label="Download build_guide.pdf"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v7M4 6.5 7 9.5l3-3M2.5 12h9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="file"><span class="ext">CSV</span><span class="fname"><b>parts_list.csv</b><small>Parts, quantities and suppliers</small></span><span class="fsize">4 KB</span><button class="fdl" aria-label="Download parts_list.csv"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v7M4 6.5 7 9.5l3-3M2.5 12h9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="file"><span class="ext">INO</span><span class="fname"><b>focus_timer.ino</b><small>Code for the ESP32 board</small></span><span class="fsize">18 KB</span><button class="fdl" aria-label="Download focus_timer.ino"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v7M4 6.5 7 9.5l3-3M2.5 12h9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul>
+                  <p class="pl-note">Files update when you change the design. Earlier versions stay in History.</p>
+                </section>
+
+                <!-- Build guide -->
+                <section class="w3-panel" data-panel="guide" role="tabpanel" aria-label="Build guide">
+                  <div class="bg">
+                    <aside class="bg-steps">
+                      <div class="bg-meta"><b>Build guide</b><small>12 steps · about 45 min · no experience needed</small><span class="bg-prog"><i data-guide-prog></i></span></div>
+                      <ol data-guide-list></ol>
+                    </aside>
+                    <article class="bg-detail" data-guide-detail>
+                      <div class="bg-img"><img data-guide-img src="assets/img/hero/encoder.webp" alt="" /></div>
+                      <p class="bg-k" data-guide-k>Step 4 of 12 · about 10 min</p>
+                      <h5 data-guide-title>Solder the rotary encoder</h5>
+                      <p data-guide-body>Solder a short wire from each encoder pin to the matching pin on the ESP32 board. Keep wires under 6 cm so they fit inside the case.</p>
+                      <div class="bg-extra" data-guide-extra></div>
+                      <div class="bg-nav"><button class="btn btn-outline btn-xs" data-guide-prev>← Previous</button><button class="btn btn-primary btn-xs" data-guide-next>Done, next step →</button></div>
+                    </article>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 EVERY PART ============ -->
+    <section class="parts">
+      <div class="wrap parts-grid">
+        <div class="parts-copy reveal">
+          <h2 class="h2">Every part, accounted for</h2>
+          <p class="sub">You don’t just get a 3D shape. You get the real parts inside it, explained in plain words, and how they fit.</p>
+          <ol class="part-list" data-parts>
+            <li data-part="1"><span class="mono n">01</span><span class="t">The case, printed and posted to you</span><span class="mono s">PLA plastic</span></li>
+            <li data-part="2"><span class="mono n">02</span><span class="t">A small screen for the time</span><span class="mono s">0.96″ OLED</span></li>
+            <li data-part="3"><span class="mono n">03</span><span class="t">The brain that runs it</span><span class="mono s">ESP32-C3</span></li>
+            <li data-part="4"><span class="mono n">04</span><span class="t">A knob you turn and press</span><span class="mono s">Rotary encoder</span></li>
+            <li data-part="5"><span class="mono n">05</span><span class="t">A battery that lasts about 2 weeks</span><span class="mono s">1000 mAh</span></li>
+            <li data-part="6"><span class="mono n">06</span><span class="t">Charges with a phone cable</span><span class="mono s">USB-C</span></li>
+          </ol>
+        </div>
+        <figure class="fig fig-parts">
+          <div class="fig-grid" aria-hidden="true"></div>
+          <img class="fig-render" src="assets/img/parts-xray.webp" alt="The focus timer assembled, next to an X-ray view showing the parts inside" loading="lazy" width="1331" height="837" />
+          <button class="hotspot" data-hot="1" style="left:23.6%;top:62%" aria-label="Part 1: Case · PLA"><span class="hs-dot"></span><span class="hs-label"><b class="mono">01</b>Case · PLA</span></button>
+          <button class="hotspot" data-hot="2" style="left:68.5%;top:39.9%" aria-label="Part 2: 0.96″ OLED"><span class="hs-dot"></span><span class="hs-label"><b class="mono">02</b>0.96″ OLED</span></button>
+          <button class="hotspot" data-hot="3" style="left:65.3%;top:55%" aria-label="Part 3: ESP32-C3"><span class="hs-dot"></span><span class="hs-label"><b class="mono">03</b>ESP32-C3</span></button>
+          <button class="hotspot hs-left" data-hot="4" style="left:83%;top:35.5%" aria-label="Part 4: Rotary encoder"><span class="hs-dot"></span><span class="hs-label"><b class="mono">04</b>Rotary encoder</span></button>
+          <button class="hotspot hs-left" data-hot="5" style="left:86%;top:57%" aria-label="Part 5: 1000 mAh battery"><span class="hs-dot"></span><span class="hs-label"><b class="mono">05</b>1000 mAh battery</span></button>
+          <button class="hotspot" data-hot="6" style="left:62%;top:64.9%" aria-label="Part 6: USB-C"><span class="hs-dot"></span><span class="hs-label"><b class="mono">06</b>USB-C</span></button>
+          <span class="fig-mark" aria-hidden="true"></span>
+          <figcaption class="fig-cap mono"><span>Fig. 02 — Assembled, with X-ray view</span><span>10 parts · 38 g PLA</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 05 WHAT YOU COULD BUILD ============ -->
+    <section class="ideas" id="ideas">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <h2 class="h2 big">If it fits in your hand, you can build it.</h2>
+          <p class="sub">A few ideas to start from. Each one comes with a parts list, a build guide and printed parts posted to you.</p>
+        </header>
+        <div class="idea-grid" data-stagger>
+          <article class="idea" data-tilt>
+            <figure class="fig fig-idea"><div class="fig-grid" aria-hidden="true"></div><img class="fig-render" src="assets/img/idea-plant.webp" alt="Plant moisture monitor clipped to a terracotta pot" loading="lazy" /><span class="fig-mark"></span><figcaption class="fig-cap mono"><span>Fig. 03</span><span>Home</span></figcaption></figure>
+            <h3>Plant moisture monitor</h3>
+            <p>Lights up when your plant needs water.</p>
+            <button class="btn-try" data-idea="A plant moisture monitor that lights up when my plant needs water"><span>Try this idea</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </article>
+          <article class="idea" data-tilt>
+            <figure class="fig fig-idea"><div class="fig-grid" aria-hidden="true"></div><img class="fig-render" src="assets/img/idea-keyboard.webp" alt="Grey compact keyboard case with white and grey keys" loading="lazy" /><span class="fig-mark"></span><figcaption class="fig-cap mono"><span>Fig. 04</span><span>Desk</span></figcaption></figure>
+            <h3>Custom keyboard case</h3>
+            <p>A compact keyboard, shaped the way you like.</p>
+            <button class="btn-try" data-idea="A custom case for a compact 65% keyboard"><span>Try this idea</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </article>
+          <article class="idea" data-tilt>
+            <figure class="fig fig-idea"><div class="fig-grid" aria-hidden="true"></div><img class="fig-render" src="assets/img/idea-phone-stand.webp" alt="Phone resting on a grey charging stand" loading="lazy" /><span class="fig-mark"></span><figcaption class="fig-cap mono"><span>Fig. 05</span><span>Desk</span></figcaption></figure>
+            <h3>Phone stand with charger</h3>
+            <p>Holds your phone upright and charges it.</p>
+            <button class="btn-try" data-idea="A phone stand with a built-in wireless charger"><span>Try this idea</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </article>
+          <article class="idea" data-tilt>
+            <figure class="fig fig-idea"><div class="fig-grid" aria-hidden="true"></div><img class="fig-render" src="assets/img/idea-cat-toy.webp" alt="Dome-shaped cat toy with a blue feather on an arm" loading="lazy" /><span class="fig-mark"></span><figcaption class="fig-cap mono"><span>Fig. 06</span><span>Pets</span></figcaption></figure>
+            <h3>Cat toy that reacts</h3>
+            <p>Waves a feather when your cat comes close.</p>
+            <button class="btn-try" data-idea="A toy that waves a feather when my cat comes close"><span>Try this idea</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </article>
+        </div>
+        <p class="fine">Example ideas. Pictures are illustrations, not finished BuilderLab builds.</p>
+      </div>
+    </section>
+
+    <!-- ============ 05 STORIES ============ -->
+    <section class="stories" id="stories">
+      <div class="wrap">
+        <header class="sec-head row reveal">
+          <div>
+            <h2 class="h2">The BuilderLab story so far</h2>
+            <p class="sub">Prizes, press, events and the people building it.</p>
+          </div>
+          <a class="pill" href="#stories">See all stories →</a>
+        </header>
+        <div class="story-grid">
+          <a class="story-feature" href="#stories">
+            <div class="story-img" data-wipe><img src="assets/img/story-pinnacle.webp" alt="BuilderLab team on stage with confetti at the Chua Thian Poh Pinnacle Prize" loading="lazy" /></div>
+            <p class="mono k">In the news · 10 Oct 2026</p>
+            <h3>S$100k prize secured.</h3>
+            <p>BuilderLab takes the S$100,000 top prize at NTU’s Chua Thian Poh Pinnacle Prize.</p>
+            <span class="link-arrow">Read the story</span>
+          </a>
+          <ul class="story-list" data-stagger>
+            <li><a href="#stories"><img src="assets/img/story-build-spark.webp" alt="" loading="lazy" /><span><small class="mono">Community · 7 Nov 2026</small><b>Build + Spark.</b></span><i class="arrow-c" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+            <li><a href="#stories"><img src="assets/img/story-news.webp" alt="" loading="lazy" /><span><small class="mono">In the news · Oct–Nov 2026</small><b>BuilderLab in the news.</b></span><i class="arrow-c" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+            <li><a href="#stories"><img src="assets/img/story-blindsense.webp" alt="" loading="lazy" /><span><small class="mono">Community</small><b>Backing BlindSense.</b></span><i class="arrow-c" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+            <li><a href="#stories"><img src="assets/img/story-xathon.webp" alt="" loading="lazy" /><span><small class="mono">Community</small><b>Xathon Hackathon.</b></span><i class="arrow-c" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+            <li><a href="#stories"><img src="assets/img/story-founders.webp" alt="" loading="lazy" /><span><small class="mono">People</small><b>Meet the Founders.</b></span><i class="arrow-c" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 08 FAQ ============ -->
+    <section class="faq" id="faq">
+      <div class="wrap faq-grid">
+        <div class="reveal">
+          <h2 class="h2">Common questions</h2>
+          <p class="sub">Still stuck? <a href="mailto:hello@builderlab.example">Get in touch.</a></p>
+        </div>
+        <div class="faq-list" data-faq>
+          <details>
+            <summary>What can I build with it?</summary>
+            <div class="ans"><p>Small gadgets that run on batteries or USB: desk, home and hobby accessories, sensors, timers, simple robots, and cases, stands and enclosures.</p></div>
+          </details>
+          <details open>
+            <summary>What won’t it build?</summary>
+            <div class="ans"><p>Nothing that runs on mains power, and no medical devices, cars or kids’ products. If your idea falls outside that, we’ll say why and suggest what to try instead.</p></div>
+          </details>
+          <details>
+            <summary>Do I need a 3D printer or special tools?</summary>
+            <div class="ans"><p>No. We print the case and post it to you with the parts. You’ll need a small screwdriver, and for some builds a soldering iron. The build guide lists everything before you start.</p></div>
+          </details>
+          <details>
+            <summary>How much does it cost?</summary>
+            <div class="ans"><p>Writing and editing your spec is free. Building costs credits: 1 at Standard quality, 3 at Best. The Free plan gives you 10 credits a month; Plus is S$10 a month for 200. Parts and printing are paid separately at checkout.</p></div>
+          </details>
+          <details>
+            <summary>Who owns the files I get?</summary>
+            <div class="ans"><p data-todo="Legal copy needed">[Copy to confirm with the team before launch.]</p></div>
+          </details>
+          <details>
+            <summary>What’s in the ZIP?</summary>
+            <div class="ans"><p>STL files for every printed part, a STEP file of the full assembly, a wiring diagram and build guide (PDF), the parts list (CSV) and the code for the board.</p></div>
+          </details>
+          <details>
+            <summary>How long does it take?</summary>
+            <div class="ans"><p>About 3 minutes from approving your spec to a finished design. The focus timer takes about 45 minutes to put together, with no experience needed.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 09 CLOSING CTA ============ -->
+    <section class="closing" data-dark>
+      <div class="wrap closing-inner">
+        <h2 class="h2 big reveal">Got an idea? Start with one sentence.</h2>
+        <p class="sub">Describe it, approve the spec, and we’ll send you everything you need to build it.</p>
+        <form class="composer composer-wide" data-composer data-glow>
+          <label class="sr-only" for="prompt-closing">What do you want to build?</label>
+          <textarea id="prompt-closing" rows="2" placeholder="What do you want to build?" data-typewriter></textarea>
+          <div class="composer-bar">
+            <button type="button" class="chip-btn">
+              <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Attach a reference
+            </button>
+            <button type="submit" class="send-btn" aria-label="Start building">
+              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 14V4M4.5 8.5 9 4l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <p class="composer-note" role="status" aria-live="polite"></p>
+        </form>
+        <ul class="reassure center" data-stagger>
+          <li>Free to start, no card needed</li>
+          <li>We print and post the parts</li>
+          <li>You approve before anything is built</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 10 FOOTER ============ -->
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand brand-inv" href="#top"><span class="brand-tile"><img src="assets/img/brand-mark.png" alt="" width="20" height="20" /></span><span class="brand-name">BuilderLab</span></a>
+        <p class="foot-line">Turn an idea into a parts list and files you can build from.</p>
+      </div>
+      <nav class="foot-cols" aria-label="Footer">
+        <div><b>Product</b><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#ideas">Examples</a></div>
+        <div><b>Who it’s for</b><a href="#">Individuals</a><a href="#">Education</a><a href="#">Businesses</a></div>
+        <div><b>Workspace</b><a href="#">Projects</a><a href="#">Orders</a><a href="#">Supplier portal</a></div>
+        <div><b>Company</b><a href="#stories">About</a><a href="mailto:hello@builderlab.example">Contact</a></div>
+      </nav>
+    </div>
+    <div class="wrap foot-base"><span>© BuilderLab</span><span><a href="#">Privacy policy</a> · <a href="#">Terms</a></span></div>
+  </footer>
+
+  <script src="assets/js/block-trail.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

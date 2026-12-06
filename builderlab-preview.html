@@ -813,6 +813,45 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .closing .composer { color: var(--text-primary); }
 .window.light .bg-steps li.done .dot { color: #fff; }
 
+/* =========================================================
+   v4 — founder decision: the app is dark by default,
+   so the landing page windows show the dark app
+   ========================================================= */
+.window.dark .w1-title { color: #fff; }
+.window.dark .w1-composer { background: #1c1c1f; color: #e8e8ea; border: 1px solid #2c2c31; }
+.window.dark .w1-chip { border-color: #3a3a40; color: #cfcfd2; }
+.window.dark .w1-right { color: #9a9aa0; }
+
+.window.dark .w2 { background: #111113; }
+.window.dark .w2-head h4 { color: #fff; }
+.window.dark .w2-head p { color: #8d8d92; }
+.window.dark .w2-status { background: rgba(180,83,9,.14); border-color: #6b4a1e; color: #f0b874; }
+.window.dark .w2-status.ok { background: rgba(30,138,76,.15); border-color: #22603d; color: #6fd39b; }
+.window.dark .spec { background: #1a1a1d; border-color: #2a2a2e; color: #e8e8ea; }
+.window.dark .spec:hover { border-color: #3a3a40; box-shadow: -4px 6px 16px -10px rgba(0,0,0,.6); }
+.window.dark .spec.warn { border-color: #a8662a; }
+.window.dark .spec-h small, .window.dark .spec-row span:first-child { color: #8d8d92; }
+.window.dark .chev::before { border-color: #8d8d92; }
+.window.dark .spec-row { border-top-color: #26262a; }
+.window.dark .spec-row:hover { background: #1f1f23; }
+.window.dark .spec-row a { color: #8fb0ff; }
+.window.dark .tag.ok { color: #6fd39b; border-color: #22603d; }
+.window.dark .tag.warn { color: #f0b874; border-color: #a8662a; }
+.window.dark .tag.soft { color: #b9b9be; border-color: #3a3a40; }
+.window.dark .spec-confirm { background: #2a1f10; border-top-color: #4a3518; color: #f0b874; }
+.window.dark .w2-side { background: #1a1a1d; border-color: #2a2a2e; color: #e8e8ea; }
+.window.dark .w2-thumb { background: #ededed; }
+.window.dark .w2-note { color: #8d8d92; }
+.window.dark .w2-side ol li.done { color: #6fd39b; }
+.window.dark .w2-build { background: #1a1a1d; }
+.window.dark .w2-build-label { color: #cfcfd2; }
+.window.dark .w2-build .bar { background: #2a2a2e; }
+.window.dark .w2 .btn-outline, .window.dark .w3 .btn-outline { background: transparent; color: #e8e8ea; border-color: #3a3a40; }
+.window.dark .w2 .btn-outline:hover { border-color: #e8e8ea; }
+.window.dark .btn-primary:disabled { background: #2a3a66; color: #9fb3e6; }
+.window.dark .w3-tab-pill { background: #34343a; }
+.window.dark .w3-tabs > button[aria-selected="true"], .window.dark .w3-tabs > button.peek { color: #fff; }
+
 </style>
 </head>
 <body>
@@ -869,7 +908,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
           <ul class="reassure">
             <li>Free to start, no card needed</li>
-            <li>No 3D printer? We print and post the parts</li>
+            <li>No 3D printer? We print and post the parts (Singapore first)</li>
           </ul>
 
           <div class="try">
@@ -963,7 +1002,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
               <li>Pick the quality and see the credit cost before you start</li>
             </ul>
           </div>
-          <div class="window light" data-step1>
+          <div class="window dark" data-step1>
             <div class="window-bar"><i></i><i></i><i></i><span class="url mono">app.builderlab.sg/new</span></div>
             <div class="w1">
               <h4 class="w1-title">What do you want to build?</h4>
@@ -984,7 +1023,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
         <!-- Step 2 -->
         <div class="step step-flip">
-          <div class="window light" data-step2>
+          <div class="window dark" data-step2>
             <div class="window-bar"><i></i><i></i><i></i><span class="url mono">app.builderlab.sg/focus-timer/spec</span></div>
             <div class="w2" data-spec>
               <div class="w2-sheet">
@@ -1079,7 +1118,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
               <li>Order the parts, printed case included, delivered to your door</li>
             </ul>
           </div>
-          <div class="window light" data-step3>
+          <div class="window dark" data-step3>
             <div class="window-bar"><i></i><i></i><i></i><span class="url mono">app.builderlab.sg/focus-timer/3d</span></div>
             <div class="w3" data-w3>
               <div class="w3-top">
@@ -1106,7 +1145,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
                   </div>
                   <div class="w3-tip" data-tip style="left:50%;top:46%">
                     <b data-tip-name>ESP32-C3 mini board</b>
-                    <small data-tip-meta>Buy · 1 × S$4.90 from LCSC</small>
+                    <small data-tip-meta>Buy · 1 × US$3.70 from LCSC</small>
                     <button type="button" data-goto-parts>Show in parts list →</button>
                   </div>
                   <span class="w3-size">Size <b>86 × 86 × 44 mm</b></span>
@@ -1115,18 +1154,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
                 <!-- Parts list -->
                 <section class="w3-panel w3-scroll" data-panel="parts" role="tabpanel" aria-label="Parts list">
                   <div class="pl-head">
-                    <div><h5>Parts list</h5><p>10 parts. About S$20.70 to buy, plus 3 parts we print for you.</p></div>
+                    <div><h5>Parts list</h5><p>10 parts. About US$15.60 to buy, plus 3 parts we print for you.</p></div>
                   </div>
                   <div class="pl-cards">
-                    <div class="pl-card"><small>To buy</small><b>S$20.70</b><span>7 parts from 3 suppliers</span></div>
+                    <div class="pl-card"><small>To buy</small><b>US$15.60</b><span>7 parts from 3 suppliers</span></div>
                     <div class="pl-card"><small>We print</small><b>38 g PLA</b><span>3 parts, posted to you</span></div>
                     <div class="pl-card"><small>You’ll also need</small><b>Soldering iron</b><span>and a small screwdriver</span></div>
                   </div>
                   <ul class="pl-table">
                     <li class="pl-th"><span>Part</span><span>Source</span><span>Qty</span><span>Supplier</span><span>Price</span></li>
-                    <li class="prow" data-row="board"><span class="pname"><b>ESP32-C3 mini board</b><small>Brain of the timer, with Wi-Fi</small></span><span class="ptag buy">Buy</span><span class="pqty">1</span><span class="psup">LCSC</span><span class="pprice">S$4.90</span></li><li class="prow" data-row="oled"><span class="pname"><b>0.96″ OLED display</b><small>128 × 64, shows the time</small></span><span class="ptag buy">Buy</span><span class="pqty">1</span><span class="psup">AliExpress</span><span class="pprice">S$3.80</span></li><li class="prow" data-row="encoder"><span class="pname"><b>Rotary encoder with push button</b><small>The knob you turn and press</small></span><span class="ptag buy">Buy</span><span class="pqty">1</span><span class="psup">LCSC</span><span class="pprice">S$1.60</span></li><li class="prow" data-row="buzzer"><span class="pname"><b>Piezo buzzer</b><small>Beeps when time is up</small></span><span class="ptag buy">Buy</span><span class="pqty">1</span><span class="psup">LCSC</span><span class="pprice">S$0.50</span></li><li class="prow" data-row="battery"><span class="pname"><b>1000 mAh LiPo battery</b><small>About 2 weeks per charge</small></span><span class="ptag buy">Buy</span><span class="pqty">1</span><span class="psup">Digi-Key</span><span class="pprice">S$7.90</span></li><li class="prow" data-row="usb"><span class="pname"><b>USB-C charging board</b><small>Charges the battery safely</small></span><span class="ptag buy">Buy</span><span class="pqty">1</span><span class="psup">AliExpress</span><span class="pprice">S$1.20</span></li><li class="prow" data-row="screws"><span class="pname"><b>M2 × 6 mm screws</b><small>Hold the case together</small></span><span class="ptag buy">Buy</span><span class="pqty">4</span><span class="psup">AliExpress</span><span class="pprice">S$0.80</span></li><li class="prow" data-row="case-top"><span class="pname"><b>Case, top</b><small>PLA · 18 g · 1 h 50 min to print</small></span><span class="ptag print">Print</span><span class="pqty">1</span><span class="psup">Printed by us</span><span class="pprice">—</span></li><li class="prow" data-row="base"><span class="pname"><b>Case, base</b><small>PLA · 16 g · 1 h 30 min to print</small></span><span class="ptag print">Print</span><span class="pqty">1</span><span class="psup">Printed by us</span><span class="pprice">—</span></li><li class="prow" data-row="knob"><span class="pname"><b>Knob</b><small>PLA · 4 g · 20 min to print</small></span><span class="ptag print">Print</span><span class="pqty">1</span><span class="psup">Printed by us</span><span class="pprice">—</span></li>
+                    <li class="prow" data-row="board"><span class="pname"><b>ESP32-C3 mini board</b><small>Brain of the timer, with Wi-Fi</small></span><span class="ptag buy">Buy</span><span class="pqty">1</span><span class="psup">LCSC</span><span class="pprice">US$3.70</span></li><li class="prow" data-row="oled"><span class="pname"><b>0.96″ OLED display</b><small>128 × 64, shows the time</small></span><span class="ptag buy">Buy</span><span class="pqty">1</span><span class="psup">AliExpress</span><span class="pprice">US$2.90</span></li><li class="prow" data-row="encoder"><span class="pname"><b>Rotary encoder with push button</b><small>The knob you turn and press</small></span><span class="ptag buy">Buy</span><span class="pqty">1</span><span class="psup">LCSC</span><span class="pprice">US$1.20</span></li><li class="prow" data-row="buzzer"><span class="pname"><b>Piezo buzzer</b><small>Beeps when time is up</small></span><span class="ptag buy">Buy</span><span class="pqty">1</span><span class="psup">LCSC</span><span class="pprice">US$0.40</span></li><li class="prow" data-row="battery"><span class="pname"><b>1000 mAh LiPo battery</b><small>About 2 weeks per charge</small></span><span class="ptag buy">Buy</span><span class="pqty">1</span><span class="psup">Digi-Key</span><span class="pprice">US$5.90</span></li><li class="prow" data-row="usb"><span class="pname"><b>USB-C charging board</b><small>Charges the battery safely</small></span><span class="ptag buy">Buy</span><span class="pqty">1</span><span class="psup">AliExpress</span><span class="pprice">US$0.90</span></li><li class="prow" data-row="screws"><span class="pname"><b>M2 × 6 mm screws</b><small>Hold the case together</small></span><span class="ptag buy">Buy</span><span class="pqty">4</span><span class="psup">AliExpress</span><span class="pprice">US$0.60</span></li><li class="prow" data-row="case-top"><span class="pname"><b>Case, top</b><small>PLA · 18 g · 1 h 50 min to print</small></span><span class="ptag print">Print</span><span class="pqty">1</span><span class="psup">Printed by us</span><span class="pprice">—</span></li><li class="prow" data-row="base"><span class="pname"><b>Case, base</b><small>PLA · 16 g · 1 h 30 min to print</small></span><span class="ptag print">Print</span><span class="pqty">1</span><span class="psup">Printed by us</span><span class="pprice">—</span></li><li class="prow" data-row="knob"><span class="pname"><b>Knob</b><small>PLA · 4 g · 20 min to print</small></span><span class="ptag print">Print</span><span class="pqty">1</span><span class="psup">Printed by us</span><span class="pprice">—</span></li>
                   </ul>
-                  <div class="pl-foot"><span>Total to buy <b>S$20.70</b></span><span class="pl-actions"><button class="btn btn-outline btn-xs">Export CSV</button><button class="btn btn-primary btn-xs" data-order>Order 7 parts · S$20.70</button></span></div>
+                  <div class="pl-foot"><span>Total to buy <b>US$15.60</b></span><span class="pl-actions"><button class="btn btn-outline btn-xs">Export CSV</button><button class="btn btn-primary btn-xs" data-order>Order 7 parts · US$15.60</button></span></div>
                   <p class="pl-note">Prices are today’s estimates and may change at checkout.</p>
                 </section>
 
@@ -1273,23 +1312,23 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
         <div class="faq-list" data-faq>
           <details>
             <summary>What can I build with it?</summary>
-            <div class="ans"><p>Small gadgets that run on batteries or USB: desk, home and hobby accessories, sensors, timers, simple robots, and cases, stands and enclosures.</p></div>
+            <div class="ans"><p>Small gadgets and accessories for your desk, home and hobbies: sensors, timers, simple robots, and cases, stands and enclosures.</p></div>
           </details>
           <details open>
             <summary>What won’t it build?</summary>
-            <div class="ans"><p>Nothing that runs on mains power, and no medical devices, cars or kids’ products. If your idea falls outside that, we’ll say why and suggest what to try instead.</p></div>
+            <div class="ans"><p>We won’t help design weapons or anything illegal. What’s allowed differs between countries, so if your idea isn’t allowed where you are, we’ll say why and suggest what to try instead.</p></div>
           </details>
           <details>
             <summary>Do I need a 3D printer or special tools?</summary>
-            <div class="ans"><p>No. We print the case and post it to you with the parts. You’ll need a small screwdriver, and for some builds a soldering iron. The build guide lists everything before you start.</p></div>
+            <div class="ans"><p>No. We print the parts and post them to you, starting in Singapore. The price depends on how much material your parts use and how they’re made, and you see it before you order. Some builds need a small screwdriver or a soldering iron; the build guide lists everything before you start.</p></div>
           </details>
           <details>
             <summary>How much does it cost?</summary>
-            <div class="ans"><p>Writing and editing your spec is free. Building costs credits: 1 at Standard quality, 3 at Best. The Free plan gives you 10 credits a month; Plus is S$10 a month for 200. Parts and printing are paid separately at checkout.</p></div>
+            <div class="ans"><p>Writing and editing your spec is free. Building uses credits, and you always see the cost before you approve anything. Credit prices will be confirmed at launch. Printed parts and delivery are priced separately, based on how much material your parts use and how they’re made.</p></div>
           </details>
           <details>
             <summary>Who owns the files I get?</summary>
-            <div class="ans"><p data-todo="Legal copy needed">[Copy to confirm with the team before launch.]</p></div>
+            <div class="ans"><p>You do. You keep ownership of your designs and every file BuilderLab generates for them.</p></div>
           </details>
           <details>
             <summary>What’s in the ZIP?</summary>
@@ -1324,7 +1363,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
         </form>
         <ul class="reassure center" data-stagger>
           <li>Free to start, no card needed</li>
-          <li>We print and post the parts</li>
+          <li>We print and post the parts in Singapore</li>
           <li>You approve before anything is built</li>
         </ul>
       </div>
@@ -1941,12 +1980,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     // DEV: prices/suppliers below are from the Figma parts list; wire to real data.
     // In the real viewer the card follows the selected part; here it stays put and cycles.
     const tour = [
-      { n: 'ESP32-C3 mini board', m: 'Buy · 1 × S$4.90 from LCSC', g: 1, row: 'board' },
-      { n: '0.96″ OLED display', m: 'Buy · 1 × S$3.80 from AliExpress', g: 1, row: 'oled' },
+      { n: 'ESP32-C3 mini board', m: 'Buy · 1 × US$3.70 from LCSC', g: 1, row: 'board' },
+      { n: '0.96″ OLED display', m: 'Buy · 1 × US$2.90 from AliExpress', g: 1, row: 'oled' },
       { n: 'Case, top', m: 'Print · PLA · we print and post it', g: 0, row: 'case-top' },
-      { n: 'Rotary encoder with push button', m: 'Buy · 1 × S$1.60 from LCSC', g: 1, row: 'encoder' },
-      { n: 'M2 × 6 mm screws', m: 'Buy · 4 × S$0.20 from AliExpress', g: 2, row: 'screws' },
-      { n: '1000 mAh LiPo battery', m: 'Buy · 1 × S$7.90 from Digi-Key', g: 1, row: 'battery' }
+      { n: 'Rotary encoder with push button', m: 'Buy · 1 × US$1.20 from LCSC', g: 1, row: 'encoder' },
+      { n: 'M2 × 6 mm screws', m: 'Buy · 4 × US$0.15 from AliExpress', g: 2, row: 'screws' },
+      { n: '1000 mAh LiPo battery', m: 'Buy · 1 × US$5.90 from Digi-Key', g: 1, row: 'battery' }
     ];
     let k = 0, autoplay = true;
     const showLegend = () => legend.forEach((l, i) => l.classList.toggle('on', i === tour[k].g));

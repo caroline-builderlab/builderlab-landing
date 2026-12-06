@@ -44,7 +44,9 @@ These mirror the Figma variables. Keep the names when you port them.
 
 Blue means "you can act on this". Don't use it for decoration.
 
-**Theme:** the app is light (the 3D viewer stage stays dark). The landing page keeps three dark bands for rhythm: "Hardware shouldn't take a team of engineers", the 3D viewer in step 3, and the closing prompt, which runs into the footer.
+**Theme:** the app is **dark by default**, with an optional light theme in Settings → Appearance (founder decision, 6 Dec 2026). The landing page itself stays light, and its app windows show the dark app. Dark bands: "Hardware shouldn't take a team of engineers", the app windows, and the closing prompt, which runs into the footer.
+
+**Currency:** all product prices are in **USD** (shown as US$). The S$100k prize stays in SGD because it is the real prize amount.
 
 ## Motion spec
 
@@ -59,7 +61,7 @@ All motion is switched off with `prefers-reduced-motion: reduce`.
 | Prompt submit | Empty → shake and inline hint. Filled → prototype note (**wire to sign-up → spec**) | 350 ms shake |
 | Primary buttons | Light sheen sweeps across on hover; send buttons and the header CTA lean toward the cursor | 600 ms |
 | Why we built this | Section pins below the header for about 2.4 screens. Problem cards slide up and stack; stacked cards collapse to their title, shrink 3.5% and dim per level; the white "fix" card lands last and underlines its blue words. Stack height adapts to the viewport, so nothing is cut off | 600 ms per card |
-| App windows | Lift 4 px on hover, each with an address bar. The app is **light**; only the 3D viewer stage is dark, so parts stand out | 500 ms |
+| App windows | Lift 4 px on hover, each with an address bar. They show the app in its default dark theme | 500 ms |
 | Step 1 window | Types example prompts in the composer, pulses Send, loops | starts at 40% in view |
 | Step 2 window | Working spec sheet. "Checked" tags pop in one by one, then "Size and shape" opens with a gentle nudge. Every section opens on click; rows highlight and show Edit on hover. **Approve stays disabled until "Looks right" is pressed**, then runs a build: phase label, progress bar, and "What happens next" ticks green | 200 ms stagger, 350 ms accordion |
 | Step 3 window | Working app tabs (click, or arrow keys). **3D layout:** viewer pans down the exploded build; the part card cycles and highlights its legend row; “Show in parts list” jumps to that row and flashes it. **Parts:** totals cards and a full parts table (buy vs print, supplier, price, S$20.70 total) with an Order button. **Files:** ZIP with “Download all” progress plus 8 file rows with per-file download feedback. **Build guide:** all 12 steps clickable, with an image, pin table, tools and warnings per step; Previous / “Done, next step” move through it and fill the progress bar. The address bar updates per tab | 450 ms panel fade, 2.8 s per part |
@@ -81,12 +83,13 @@ All motion is switched off with `prefers-reduced-motion: reduce`.
 
 ## Before launch (open items)
 
-- [ ] **"Who owns the files I get?"** needs real legal copy (the placeholder is marked `data-todo`).
+- [ ] **Credit costs are placeholders.** The founder will confirm them once generation costs are known. Until then, the "1 / 3 credits" in the app windows are examples and the FAQ gives no numbers.
+- [ ] Print-and-post launches in Singapore first; delivery times and supported countries are still to confirm.
 - [ ] Prompt submit should go to sign-up, then the spec sheet, carrying the prompt through (e.g. `?prompt=`).
 - [ ] Pricing, Sign in, story pages and footer links point to `#` placeholders.
 - [ ] Contact email `hello@builderlab.example` is a placeholder.
 - [ ] Step 3 prices, file sizes and build steps come from the Figma mock. Wire them to real project data.
-- [ ] FAQ answers other than "What won't it build?" were written from the app designs (credits, ZIP contents, build time). Have the team confirm them.
+- [ ] FAQ answers for what it won't build, print-and-post, cost and file ownership come from the founder (6 Dec 2026). "What's in the ZIP?" and "How long does it take?" were written from the app designs; have the team confirm them.
 - [ ] Add analytics events: prompt submit, idea pill click, "Try this idea", FAQ open.
 - [ ] Export renders at 2× from Figma for retina if file size allows. Current WebPs are 1×.
 - [ ] The hero layers were cut from the flat render. For production, export each part as its own transparent PNG from the 3D source so edges are perfect and the assembled state can sit properly inside the case.

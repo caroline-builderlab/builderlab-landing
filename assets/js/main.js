@@ -400,12 +400,12 @@
     // DEV: prices/suppliers below are from the Figma parts list; wire to real data.
     // In the real viewer the card follows the selected part; here it stays put and cycles.
     const tour = [
-      { n: 'ESP32-C3 mini board', m: 'Buy · 1 × S$4.90 from LCSC', g: 1, row: 'board' },
-      { n: '0.96″ OLED display', m: 'Buy · 1 × S$3.80 from AliExpress', g: 1, row: 'oled' },
+      { n: 'ESP32-C3 mini board', m: 'Buy · 1 × US$3.70 from LCSC', g: 1, row: 'board' },
+      { n: '0.96″ OLED display', m: 'Buy · 1 × US$2.90 from AliExpress', g: 1, row: 'oled' },
       { n: 'Case, top', m: 'Print · PLA · we print and post it', g: 0, row: 'case-top' },
-      { n: 'Rotary encoder with push button', m: 'Buy · 1 × S$1.60 from LCSC', g: 1, row: 'encoder' },
-      { n: 'M2 × 6 mm screws', m: 'Buy · 4 × S$0.20 from AliExpress', g: 2, row: 'screws' },
-      { n: '1000 mAh LiPo battery', m: 'Buy · 1 × S$7.90 from Digi-Key', g: 1, row: 'battery' }
+      { n: 'Rotary encoder with push button', m: 'Buy · 1 × US$1.20 from LCSC', g: 1, row: 'encoder' },
+      { n: 'M2 × 6 mm screws', m: 'Buy · 4 × US$0.15 from AliExpress', g: 2, row: 'screws' },
+      { n: '1000 mAh LiPo battery', m: 'Buy · 1 × US$5.90 from Digi-Key', g: 1, row: 'battery' }
     ];
     let k = 0, autoplay = true;
     const showLegend = () => legend.forEach((l, i) => l.classList.toggle('on', i === tour[k].g));

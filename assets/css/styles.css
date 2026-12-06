@@ -800,3 +800,42 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .w3-legend, .w3-tip, .w3-size { color: var(--text-primary); }
 .closing .composer { color: var(--text-primary); }
 .window.light .bg-steps li.done .dot { color: #fff; }
+
+/* =========================================================
+   v4 — founder decision: the app is dark by default,
+   so the landing page windows show the dark app
+   ========================================================= */
+.window.dark .w1-title { color: #fff; }
+.window.dark .w1-composer { background: #1c1c1f; color: #e8e8ea; border: 1px solid #2c2c31; }
+.window.dark .w1-chip { border-color: #3a3a40; color: #cfcfd2; }
+.window.dark .w1-right { color: #9a9aa0; }
+
+.window.dark .w2 { background: #111113; }
+.window.dark .w2-head h4 { color: #fff; }
+.window.dark .w2-head p { color: #8d8d92; }
+.window.dark .w2-status { background: rgba(180,83,9,.14); border-color: #6b4a1e; color: #f0b874; }
+.window.dark .w2-status.ok { background: rgba(30,138,76,.15); border-color: #22603d; color: #6fd39b; }
+.window.dark .spec { background: #1a1a1d; border-color: #2a2a2e; color: #e8e8ea; }
+.window.dark .spec:hover { border-color: #3a3a40; box-shadow: -4px 6px 16px -10px rgba(0,0,0,.6); }
+.window.dark .spec.warn { border-color: #a8662a; }
+.window.dark .spec-h small, .window.dark .spec-row span:first-child { color: #8d8d92; }
+.window.dark .chev::before { border-color: #8d8d92; }
+.window.dark .spec-row { border-top-color: #26262a; }
+.window.dark .spec-row:hover { background: #1f1f23; }
+.window.dark .spec-row a { color: #8fb0ff; }
+.window.dark .tag.ok { color: #6fd39b; border-color: #22603d; }
+.window.dark .tag.warn { color: #f0b874; border-color: #a8662a; }
+.window.dark .tag.soft { color: #b9b9be; border-color: #3a3a40; }
+.window.dark .spec-confirm { background: #2a1f10; border-top-color: #4a3518; color: #f0b874; }
+.window.dark .w2-side { background: #1a1a1d; border-color: #2a2a2e; color: #e8e8ea; }
+.window.dark .w2-thumb { background: #ededed; }
+.window.dark .w2-note { color: #8d8d92; }
+.window.dark .w2-side ol li.done { color: #6fd39b; }
+.window.dark .w2-build { background: #1a1a1d; }
+.window.dark .w2-build-label { color: #cfcfd2; }
+.window.dark .w2-build .bar { background: #2a2a2e; }
+.window.dark .w2 .btn-outline, .window.dark .w3 .btn-outline { background: transparent; color: #e8e8ea; border-color: #3a3a40; }
+.window.dark .w2 .btn-outline:hover { border-color: #e8e8ea; }
+.window.dark .btn-primary:disabled { background: #2a3a66; color: #9fb3e6; }
+.window.dark .w3-tab-pill { background: #34343a; }
+.window.dark .w3-tabs > button[aria-selected="true"], .window.dark .w3-tabs > button.peek { color: #fff; }
